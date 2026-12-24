@@ -21,6 +21,18 @@ updates:
   groups:
     go:
       update-types: [ "minor", "patch" ]
+  ignore:
+    # TODO: Remove once k8s.io/apimachinery v0.38.0+ no longer clashes with structured-merge-diff/v6 vs v7.
+    - dependency-name: "k8s.io/api"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/apiextensions-apiserver"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/apimachinery"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/cli-runtime"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/client-go"
+      versions: [ ">=0.38.0" ]
   schedule:
     interval: "weekly"
     day: "sunday"
