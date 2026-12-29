@@ -21,6 +21,18 @@ updates:
   groups:
     go:
       update-types: [ "minor", "patch" ]
+  ignore:
+    # TODO: Remove this and the k8s.io/kube-openapi replace in go.mod when bumping k8s.io/* to v0.38+.
+    - dependency-name: "k8s.io/api"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/apiextensions-apiserver"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/apimachinery"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/cli-runtime"
+      versions: [ ">=0.38.0" ]
+    - dependency-name: "k8s.io/client-go"
+      versions: [ ">=0.38.0" ]
   schedule:
     interval: "weekly"
     day: "sunday"
